@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import jet from '../assets/people/jet-villegas-avatar.jpg';
 import aditya from '../assets/people/aditya-pandya-avatar.jpg';
-import { EMAIL, FORM_ENDPOINT, PEOPLE, bookingHref } from '../data/config';
+import { EMAIL, BOOKING_ENABLED, FORM_ENDPOINT, PEOPLE, bookingHref } from '../data/config';
 import type { SiteCopy } from '../data/en';
 
 interface Props { copy: SiteCopy; stages: string[] }
@@ -35,9 +35,9 @@ const follow = cut > 0 ? c.statement.slice(cut).trim() : '';
         ))}
       </ul>
       <div class="contact-links">
-        <p class="contact-question">{c.question}</p>
-        <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-        <p><a href={bookingHref(c.bookSubject)}>{c.bookLabel}</a></p>
+        {(EMAIL || BOOKING_ENABLED) && <p class="contact-question">{c.question}</p>}
+        {EMAIL && <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>}
+        {BOOKING_ENABLED && <p><a href={bookingHref(c.bookSubject)}>{c.bookLabel}</a></p>}
         <p class="contact-reply">{c.reply}</p>
       </div>
     </div>

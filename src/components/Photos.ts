@@ -1,6 +1,6 @@
 // Photographs of contemporary Tokyo, and of Japanese hospitals and care for the healthcare page.
 // tokyo-day, tokyo-night, marunouchi and shinkansen are real photographs, credited on the credits
-// page (src/data/credits.ts). LAUNCH: the rest are generated placeholders. Replace them with licensed or commissioned photography.
+// page (src/data/credits.ts). The rest are AI-generated editorial photographs (Nov 2026 set), which need no credit. Swap in licensed or commissioned photography at any time, keeping the file names.
 import tokyoDay from '../assets/photos/tokyo-day.jpg';
 import tokyoNight from '../assets/photos/tokyo-night.jpg';
 import marunouchi from '../assets/photos/marunouchi.jpg';

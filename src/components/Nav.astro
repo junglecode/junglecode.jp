@@ -1,6 +1,6 @@
 ---
 import type { SiteCopy } from '../data/en';
-import { NOTES_ENABLED } from '../data/config';
+import { NOTES_ENABLED, BOOKING_ENABLED } from '../data/config';
 
 interface Props {
   copy: SiteCopy;
@@ -27,7 +27,7 @@ const actionHref = hasContact ? '#contact' : `${home}#contact`;
     </nav>
     <div class="nav-end">
       <a class="nav-lang" href={switchHref} lang={copy.locale === 'ja' ? 'en' : 'ja'} hreflang={copy.locale === 'ja' ? 'en' : 'ja'} aria-label={copy.nav.switchAria}>{copy.nav.switchLabel}</a>
-      <a class="nav-action" href={actionHref}>{copy.nav.action}</a>
+      {BOOKING_ENABLED && <a class="nav-action" href={actionHref}>{copy.nav.action}</a>}
       <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet">
         <span class="nav-menu-open">{copy.nav.menu}</span><span class="nav-menu-close">{copy.nav.close}</span>
       </button>
@@ -37,7 +37,7 @@ const actionHref = hasContact ? '#contact' : `${home}#contact`;
     <ul class="wrap">
       {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       <li><a href={switchHref} lang={copy.locale === 'ja' ? 'en' : 'ja'}>{copy.nav.switchLabel}</a></li>
-      <li><a href={actionHref}>{copy.nav.action}</a></li>
+      {BOOKING_ENABLED && <li><a href={actionHref}>{copy.nav.action}</a></li>}
     </ul>
   </div>
 </header>

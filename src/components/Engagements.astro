@@ -67,7 +67,7 @@ const faces = { jet, aditya } as const;
       </li>
     ))}
   </ol>
-  <div class="wrap"><p class="engage-note">{note}</p></div>
+  {note && <div class="wrap"><p class="engage-note">{note}</p></div>}
 </section>
 
 <script>
