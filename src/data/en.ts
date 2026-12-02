@@ -2,7 +2,7 @@
 // House writing rules: no em dashes, en dashes or semicolons, numbers below five spelled out,
 // "people" not "users", no hype words, no invented proof.
 
-import { EMAIL } from './config';
+import { EMAIL, BOOKING_ENABLED } from './config';
 
 export const en = {
   locale: 'en',
@@ -23,7 +23,7 @@ export const en = {
       { label: 'Notes', href: '#notes' },
     ],
     switchLabel: '日本語',
-    switchAria: 'この内容を日本語で見る',
+    switchAria: 'このページを日本語で見る',
     action: 'Book an intro call',
     menu: 'Menu',
     close: 'Close',
@@ -85,7 +85,7 @@ export const en = {
     id: 'approach',
     label: 'How an engagement runs',
     title: 'Four stages, each ending in something you can use',
-    intro: 'Every engagement moves through the same four stages. Each one ends with something your team can use, so stopping at any point still leaves you better off.',
+    intro: 'We work in four stages and start where you are. Each one ends with something your team can use, so stopping at any point still leaves you better off.',
     leaveLabel: 'You leave with',
     stations: [
       { key: 'discover', name: 'Discover', duration: 'Two to four weeks', text: 'We test whether Japan fits your product now, with real conversations rather than desk research.', leave: 'A go or not-yet decision and an entry brief' },
@@ -115,7 +115,7 @@ export const en = {
       { key: 'program', name: 'Entry Program', figure: 'Six months', who: 'For companies ready to land their first customers.', lines: ['Positioning and a Japanese pitch', 'Introductions to buyers and partners', 'Pilots designed with conversion terms', 'Product and documentation localization', 'Your first Japan hire', 'A weekly working session with both of us'], cta: 'Plan an entry' },
       { key: 'advisory', name: 'Ongoing Advisory', figure: 'Monthly', who: 'For companies already selling in Japan.', lines: ['A monthly strategy session', 'Support on enterprise deals and procurement', 'Partner and channel strategy', 'Hiring and team design', 'A person in the room in Tokyo when it matters', 'A quarterly review of the Japan plan', 'Board and investor updates on Japan'], cta: 'Talk about advisory' },
     ],
-    note: 'Recent work includes Japan market-entry advice for a North American AI visual-inspection company.',
+    note: '',
   },
   sprint: {
     id: 'sprint',
@@ -225,7 +225,7 @@ export const en = {
       submit: 'Send',
       sending: 'Sending',
       success: 'Received. We’ll reply within one business day.',
-      error: `That didn’t send. Please email us at ${EMAIL} instead.`,
+      error: EMAIL ? `That didn’t send. Please email us at ${EMAIL} instead.` : 'That didn’t send. Please try again in a moment.',
       privacy: 'We use what you send only to reply to you.',
       privacyLink: 'Privacy',
       subject: 'New enquiry from junglecode.jp',
@@ -280,7 +280,7 @@ export const en = {
         { label: 'Statistics Bureau of Japan, September 2026', href: 'https://www.stat.go.jp/data/topics/pdf/topics149.pdf' },
         { label: 'MHLW, care workforce estimate', href: 'https://www.mhlw.go.jp/stf/newpage_41379.html' },
         { label: 'MHLW, doctors’ work-style reform', href: 'https://c2-shinsasoshiki.mhlw.go.jp/system/' },
-        { label: 'MHLW, DASH for SaMD 2', href: 'https://www.mhlw.go.jp/content/11121000/001142990.pdf' },
+        { label: 'METI and MHLW, DASH for SaMD 2', href: 'https://www.meti.go.jp/policy/mono_info_service/healthcare/SaMD/DASH_for_SaMD_2.pdf' },
         { label: 'PMDA, IDATEN', href: 'https://www.pmda.go.jp/files/000266836.pdf' },
         { label: 'MHLW, Chuikyo materials on CureApp', href: 'https://www.mhlw.go.jp/content/12404000/001197876.pdf' },
       ],
@@ -293,9 +293,9 @@ export const en = {
       intro: 'Adoption is usually decided by the things around it.',
       items: [
         { term: '薬機法', reading: 'PMD Act', title: 'Is it a medical device at all?', text: 'Software with a medical purpose that could affect a patient’s health is generally regulated as a medical device under the PMD Act (only very low-risk software is exempt), and overseas makers must appoint a marketing authorization holder in Japan. Classification decides everything after it, so we settle it first with specialist regulatory advisers.' },
-        { term: 'PMDA相談', reading: 'PMDA consultation', title: 'Approval starts with a conversation', text: 'The PMDA offers early consultations, and Japan’s software device strategy added a two-step approval route and IDATEN, which confirms a plan for future AI updates in advance. We help you prepare for those conversations and bring in the specialists who lead them.' },
-        { term: '診療報酬', reading: 'reimbursement', title: 'Approval isn’t payment', text: 'Listing on the national fee schedule is a separate decision from approval, made through Chuikyo and revised every two years. Without it, the cost often falls on the hospital’s own budget. We plan for both from the start, with reimbursement specialists.' },
-        { term: '電子カルテ', reading: 'EMR', title: 'Workflow decides adoption', text: 'In 2023 about two thirds of hospitals and 55% of clinics used electronic records, across many vendors, and the government aims for nearly every provider to have records that can share patient information by 2030. A tool that adds clicks rarely lasts. We map the workflow and the integrations that matter before a pilot starts.' },
+        { term: 'PMDA相談', reading: 'PMDA consultation', title: 'Approval starts with a conversation', text: 'The PMDA offers early consultations. For software devices, Japan’s national strategy set out a two-step approval route, and IDATEN, which came with the 2019 PMD Act amendment, lets you agree a plan for future AI updates in advance. We help you prepare for those conversations and bring in the specialists who lead them.' },
+        { term: '診療報酬', reading: 'reimbursement', title: 'Approval isn’t payment', text: 'Listing for insurance reimbursement is a separate decision from approval, made through Chuikyo, and the fee schedule itself is revised every two years. Without it, the cost often falls on the hospital’s own budget. We plan for both from the start, with reimbursement specialists.' },
+        { term: '電子カルテ', reading: 'EMR', title: 'Workflow decides adoption', text: 'In 2023 about two thirds of general hospitals and 55% of general clinics used electronic records, across many vendors, and the government aims for nearly every provider to have records that can share patient information by 2030. A tool that adds clicks rarely lasts. We map the workflow and the integrations that matter before a pilot starts.' },
         { term: '医療情報', reading: 'health data', title: 'Health data has its own rules', text: 'Medical history is sensitive personal information under the APPI (amended in July 2026, with most changes not yet in force), and hospital systems follow the health ministry’s own security guidelines. We help you prepare the answers hospital IT teams ask for, with counsel where needed.' },
         { term: '学会', reading: 'medical societies', title: 'Clinicians follow clinicians', text: 'Adoption spreads through medical societies and respected physicians. We help you find clinical champions early and understand the evidence they’ll want to see.' },
       ],
@@ -337,12 +337,12 @@ export const en = {
     lead: 'What happens to what you send us, in plain words.',
     readers: 'Only the two of us read what you send.',
     sections: [
-      { h: 'What we collect', p: ['When you use the contact form, we receive your name, work email, company, your message and any options you choose. If you email us, we receive what you send.'] },
+      { h: 'What we collect', p: ['When you use the contact form, we receive your name, work email, company, your message and any options you choose.' + (EMAIL ? ' If you email us, we receive what you send.' : '')] },
       { h: 'Why', p: ['We use it only to reply to you and to discuss working together. We don’t sell it, share it for marketing or add you to a mailing list.'] },
-      { h: 'Who processes it', p: ['The form is delivered by Formspree, which stores submissions on our behalf in the United States. Email runs on Google Workspace. If you book a call, the scheduling service you use shows its own privacy terms.'] },
+      { h: 'Who processes it', p: ['The form is delivered by Formspree, which stores submissions on our behalf in the United States. Email runs on Google Workspace.' + (BOOKING_ENABLED ? ' If you book a call, the scheduling service you use shows its own privacy terms.' : '')] },
       { h: 'Cookies and tracking', p: ['This site sets no cookies and runs no analytics or advertising scripts. Fonts and images are served from this site.'] },
       { h: 'How long we keep it', p: ['We keep enquiries for as long as we’re in conversation, and delete them within two years of our last contact unless we’re working together.'] },
-      { h: 'Your choices', p: [`You can ask us to show, correct or delete what we hold about you at any time by writing to ${EMAIL}. We handle personal information in line with Japan’s Act on the Protection of Personal Information and other laws that apply to you.`] },
+      { h: 'Your choices', p: [`You can ask us to show, correct or delete what we hold about you at any time ${EMAIL ? `by writing to ${EMAIL}` : 'through the contact form'}. We handle personal information in line with Japan’s Act on the Protection of Personal Information and other laws that apply to you.`] },
     ],
   },
   notFound: {

@@ -8,6 +8,7 @@ import Stages from './Stages.astro';
 import Roles from './Roles.astro';
 import Contact from './Contact.astro';
 import type { SiteCopy } from '../data/en';
+import { BOOKING_ENABLED } from '../data/config';
 
 interface Props { copy: SiteCopy }
 const { copy } = Astro.props;
@@ -17,7 +18,7 @@ const h = copy.healthcare;
   <Hero
     title={h.hero.title}
     standfirst={h.hero.standfirst}
-    action={{ label: copy.hero.action, href: '#contact' }}
+    action={BOOKING_ENABLED ? { label: copy.hero.action, href: '#contact' } : undefined}
     secondary={{ label: copy.hero.secondary, href: '#route' }}
     place={copy.hero.place}
     photo={{ day: 'clinic', alt: h.hero.photoAlt }}

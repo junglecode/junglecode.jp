@@ -12,6 +12,7 @@ import NotesList from './NotesList.astro';
 import Contact from './Contact.astro';
 import { getNotes, formatDate } from '../data/notes';
 import type { SiteCopy } from '../data/en';
+import { BOOKING_ENABLED } from '../data/config';
 
 interface Props { copy: SiteCopy }
 const { copy } = Astro.props;
@@ -26,7 +27,7 @@ const navLinks = copy.nav.links
   <Hero
     title={copy.hero.title}
     standfirst={copy.hero.standfirst}
-    action={{ label: copy.hero.action, href: '#contact' }}
+    action={BOOKING_ENABLED ? { label: copy.hero.action, href: '#contact' } : undefined}
     secondary={{ label: copy.hero.secondary, href: '#approach' }}
     echo={{ text: copy.hero.echo, lang: copy.hero.echoLang }}
     place={copy.hero.place}

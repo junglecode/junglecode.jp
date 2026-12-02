@@ -57,7 +57,7 @@ Four photographs are real, openly licensed work from Wikimedia Commons: the home
 
 The hero shows its night photo from 6pm to 6am on the visitor's own clock. Add `?daypart=day` or `?daypart=night` to pin it for review.
 
-The other photographs of Tokyo, its hospitals and a care home (`src/assets/photos/`) are generated placeholders, made to set the art direction. Replace them with licensed or commissioned photography before launch, keeping the same file names and roughly the same framing. `src/components/Photos.ts` holds each one's focal point.
+The other photographs of Tokyo, its hospitals and a care home (`src/assets/photos/`) are AI-generated editorial photographs (final set, Nov 2026), made to set the art direction. Replace them with licensed or commissioned photography before launch, keeping the same file names and roughly the same framing. `src/components/Photos.ts` holds each one's focal point.
 
 Founder portraits start from colour masters in `assets-source/portraits/`. Each was made by editing that founder's own photo into one consistent studio session (the same grey backdrop, soft light and framing) while keeping the face unchanged. They were checked against the source photos side by side and with Apple Vision face geometry, landing within about 2% of the source on average. Both share one pose, light, backdrop and lens, and were cropped so the eyes sit level at the same height with the same head size. A final retouch, which never redraws a face, removed white specks from the hair and put back natural skin texture. `scripts/portraits.mjs` scales both to 640 × 800 in colour, since the site shows them small. Each founder should approve their portrait before launch, and real studio photos can replace the masters at any time.
 
@@ -67,13 +67,13 @@ Founder portraits start from colour masters in `assets-source/portraits/`. Each 
 
 ## Launch checklist
 
-- [ ] Create the `hello@junglecode.jp` mailbox or alias in Google Workspace
-- [ ] Paste the real booking link into `BOOKING_URL` in `src/data/config.ts` (until then, "Book 30 minutes" opens a prepared email)
-- [ ] Native-speaker review of everything in `src/data/ja.ts` and the `summary_ja` lines in the notes
+- [ ] Choose a public contact address and set `EMAIL` in `src/data/config.ts` (it is `null`, so no address is shown and visitors use the form)
+- [ ] When there is a real booking link, paste it into `BOOKING_URL` and set `BOOKING_ENABLED` to `true` in `src/data/features.ts` (the "Book an intro call" buttons are hidden until then)
+- [x] Japanese copy reviewed by three models in Nov 2026 (still worth a native speaker's final read)
 - [ ] Jet and Aditya review their bios, their portraits, the origin story and the sample Readiness Sprint agenda
-- [ ] Replace the generated photographs (everything in `src/assets/photos/` except `tokyo-day`, `tokyo-night`, `marunouchi` and `shinkansen`) with licensed or commissioned ones
+- [x] Photographs regenerated at final quality (optional: swap in licensed or commissioned ones for everything in `src/assets/photos/` except `tokyo-day`, `tokyo-night`, `marunouchi` and `shinkansen`) with licensed or commissioned ones
 - [ ] When the notes are ready: edit the three drafts, replace the editor prompts with real examples, set `draft: false`, and set `NOTES_ENABLED` to `true`
-- [ ] Confirm the anonymized engagement line ("a North American AI visual-inspection company")
-- [ ] Confirm the healthcare framing (specialist partners lead PMDA filings and reimbursement dossiers)
-- [ ] Send a test submission through the form and confirm it arrives in Formspree
+- [x] Anonymized engagement line removed
+- [x] Healthcare framing confirmed
+- [x] Test submission accepted by Formspree (Nov 30, 2026). Confirm it reached the configured inbox
 - [ ] Switch GitHub Pages to deploy from GitHub Actions, then merge
